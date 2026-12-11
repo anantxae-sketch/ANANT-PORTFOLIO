@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1326"/>
+      <stop offset="50%" stop-color="#0D0D14"/>
+      <stop offset="100%" stop-color="#19102B"/>
+    </linearGradient>
+    <radialGradient id="r2" cx="0.35" cy="0.45" r="0.55">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g2)"/>
+  <rect width="1280" height="720" fill="url(#r2)"/>
+  <!-- Keyframe bezier curves -->
+  <path d="M120 520 C340 520, 420 190, 640 190 C860 190, 940 520, 1160 520" stroke="#8B5CF6" stroke-width="3" stroke-opacity="0.7"/>
+  <path d="M120 470 C380 470, 480 260, 640 260 C800 260, 900 470, 1160 470" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Keyframe diamonds -->
+  <polygon points="640,174 656,190 640,206 624,190" fill="#8B5CF6"/>
+  <polygon points="350,375 362,387 350,399 338,387" fill="#3B82F6"/>
+  <polygon points="930,375 942,387 930,399 918,387" fill="#3B82F6"/>
+  <text x="640" y="366" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="8">MOTION GRAPHICS</text>
+  <text x="640" y="408" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="16" letter-spacing="3">AE KEYFRAME SYSTEM • 60 FPS • VIDEO PREVIEW</text>
+</svg>

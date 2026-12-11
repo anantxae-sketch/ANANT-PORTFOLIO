@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ANANT — Video Editor &amp; Visual Storyteller | ANANT_ae</title>
+    <meta
+      name="description"
+      content="Portfolio of ANANT (ANANT_ae) — Video Editor, Motion Graphics Artist, and Visual Storyteller crafting cinematic edits, VFX, color grading, and YouTube content."
+    />
+    <meta
+      name="keywords"
+      content="ANANT, ANANT_ae, Video Editor, Motion Graphics Artist, Visual Storyteller, After Effects, Premiere Pro, DaVinci Resolve, Color Grading, Video Editing Portfolio"
+    />
+    <meta name="author" content="ANANT (ANANT_ae)" />
+    <meta name="theme-color" content="#080808" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ANANT — Video Editor &amp; Visual Storyteller" />
+    <meta
+      property="og:description"
+      content="Crafting visuals. Creating impact. Explore cinematic editing, motion graphics, VFX, and YouTube creations by ANANT_ae."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ANANT — Video Editor &amp; Visual Storyteller" />
+    <meta
+      name="twitter:description"
+      content="Video Editor, Motion Graphics Artist &amp; Visual Storyteller (ANANT_ae)."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "ANANT",
+        "alternateName": "ANANT_ae",
+        "jobTitle": "Video Editor & Motion Graphics Artist",
+        "email": "mailto:anantxae@gmail.com",
+        "description": "Video Editor, Motion Graphics Artist, Visual Storyteller, and Creative Content Editor.",
+        "sameAs": ["https://www.youtube.com/@ANANT_ae"]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Subtle Desktop Cursor Follower -->
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Cinematic Loading Curtain -->
+    <div id="preloader" class="preloader" role="status" aria-label="Loading portfolio">
+      <div class="preloader-inner">
+        <div class="preloader-mark">
+          <span class="preloader-brand">ANANT</span>
+          <span class="preloader-handle">_ae</span>
+        </div>
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar" id="preloader-bar"></div>
+        </div>
+        <div class="preloader-meta">
+          <span id="preloader-tc">00:00:00:00</span>
+          <span>24 FPS // MASTER SEQUENCE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ambient Cinematic Backdrop -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-glow ambient-glow-purple"></div>
+      <div class="ambient-glow ambient-glow-blue"></div>
+      <div class="film-grain"></div>
+    </div>
+
+    <!-- Sticky Glass Navigation -->
+    <header id="navbar" class="navbar">
+      <div class="container nav-container">
+        <a href="#home" class="nav-logo" aria-label="ANANT Home">
+          <span class="logo-aperture" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.6" />
+              <polygon points="11,9 20,14 11,19" fill="url(#logoGrad)" />
+              <defs>
+                <linearGradient id="logoGrad" x1="11" y1="9" x2="20" y2="19" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#8B5CF6" />
+                  <stop offset="1" stop-color="#3B82F6" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="logo-text">ANANT</span>
+          <span class="logo-tag">_ae</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <div class="nav-underline" id="nav-underline" aria-hidden="true"></div>
+          <a href="#home" class="nav-link active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#services" class="nav-link" data-section="services">Services</a>
+          <a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#youtube" class="nav-link" data-section="youtube">YouTube</a>
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn-collab">
+            <span>Let's Collaborate</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button
+            id="mobile-menu-toggle"
+            class="mobile-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <div class="mobile-drawer-header">
+          <span class="mono-label">TIMELINE NAVIGATION // ANANT_AE</span>
+          <button id="mobile-menu-close" class="mobile-close" type="button" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#home" class="mobile-nav-link"><span>00</span> Home</a>
+          <a href="#about" class="mobile-nav-link"><span>01</span> About</a>
+          <a href="#services" class="mobile-nav-link"><span>02</span> Services</a>
+          <a href="#portfolio" class="mobile-nav-link"><span>03</span> Portfolio</a>
+          <a href="#skills" class="mobile-nav-link"><span>04</span> Skills</a>
+          <a href="#youtube" class="mobile-nav-link"><span>05</span> YouTube</a>
+          <a href="#contact" class="mobile-nav-link"><span>06</span> Contact</a>
+        </nav>
+        <a href="#contact" class="btn-primary mobile-collab-cta">Let's Collaborate</a>
+      </div>
+    </div>
+
+    <main id="main-content">
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-left">
+            <div class="hero-eyebrow reveal-hero">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <span class="mono-label">ANANT_AE // POST-PRODUCTION &amp; VISUAL STORYTELLING</span>
+            </div>
+
+            <h1 class="hero-title reveal-hero">
+              <span class="hero-line">CRAFTING VISUALS.</span>
+              <span class="hero-line accent-gradient-text">CREATING IMPACT.</span>
+            </h1>
+
+            <div class="role-cycler-wrap reveal-hero" aria-live="polite">
+              <span class="role-prefix">ROLE //</span>
+              <span id="role-cycler" class="role-cycler">Video Editor</span>
+              <span class="role-cursor" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-intro reveal-hero">
+              Hey, I'm <strong>ANANT</strong> — a passionate video editor and visual storyteller who transforms raw footage into cinematic experiences.
+            </p>
+
+            <div class="hero-cta-row reveal-hero">
+              <a href="#portfolio" class="btn-primary">
+                <span>Explore My Work</span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn-secondary">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3 6.5L10 11.5L17 6.5M4 5H16C16.8 5 17.5 5.7 17.5 6.5V13.5C17.5 14.3 16.8 15 16 15H4C3.2 15 2.5 14.3 2.5 13.5V6.5C2.5 5.7 3.2 5 4 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Start a Project</span>
+              </a>
+            </div>
+
+            <div class="hero-trust-strip reveal-hero" aria-label="Production standards">
+              <span class="trust-pill">4K / 60 FPS Mastering</span>
+              <span class="trust-pill">Ae • Pr • DaVinci Resolve</span>
+              <span class="trust-pill">Frame-Accurate Revisions</span>
+            </div>
+          </div>
+
+          <div class="hero-right reveal-hero">
+            <!-- Cinematic Studio Monitor & Interactive NLE Timeline -->
+            <div class="hero-studio-card">
+              <div class="studio-monitor">
+                <div class="studio-monitor-topbar">
+                  <span class="mono-label">PROGRAM MONITOR // 4K MASTER</span>
+                  <span class="mono-label accent-text">@ANANT_ae</span>
+                </div>
+                <div class="studio-monitor-screen">
+                  <div class="monitor-reticle" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="monitor-center">
+                    <span class="mono-label">2.39:1 ANAMORPHIC • 24 FPS</span>
+                    <div class="monitor-title">ANANT_AE</div>
+                    <div class="monitor-sub">CINEMATIC EDITING • MOTION • VFX</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-timeline-widget" aria-label="Interactive editing timeline visual">
+                <div class="timeline-header">
+                  <div class="timeline-status">
+                    <span class="tl-badge">COMP 01</span>
+                    <span class="tl-name">ANANT_MASTER_CUT.prproj</span>
+                  </div>
+                  <div class="timeline-tc">
+                    <span id="hero-timecode">00:00:14:08</span>
+                    <span class="tl-fps">24.00 FPS</span>
+                  </div>
+                </div>
+                <div class="timeline-tracks" id="hero-timeline-tracks">
+                  <div class="tl-playhead" id="hero-playhead"></div>
+                  <div class="tl-track">
+                    <span class="tl-track-label">V2</span>
+                    <div class="tl-clip tl-clip-purple" style="left: 14%; width: 26%;">FX_GLOW</div>
+                    <div class="tl-clip tl-clip-blue" style="left: 48%; width: 34%;">MOTION_TITLE</div>
+                  </div>
+                  <div class="tl-track">
+                    <span class="tl-track-label">V1</span>
+                    <div class="tl-clip tl-clip-neutral" style="left: 2%; width: 32%;">A_CAM_RAW</div>
+                    <div class="tl-clip tl-clip-purple" style="left: 36%; width: 28%;">B_ROLL_SLOW</div>
+                    <div class="tl-clip tl-clip-neutral" style="left: 66%; width: 30%;">COLOR_FIN</div>
+                  </div>
+                  <div class="tl-track tl-track-audio">
+                    <span class="tl-track-label">A1</span>
+                    <div class="waveform-bars" id="hero-waveform" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+          <span class="scroll-text">SCROLL</span>
+          <span class="scroll-line"><span></span></span>
+        </a>
+      </section>
+
+      <!-- 2. ABOUT ME SECTION -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index">01 // ABOUT ME</span>
+            <h2 class="section-title">BEHIND THE EDIT</h2>
+          </div>
+
+          <div class="about-grid about-grid-no-photo">
+            <div class="about-content-col reveal">
+              <p class="about-lead">
+                I'm <strong>ANANT</strong>, a creative video editor passionate about storytelling, cinematic visuals, motion graphics, and impactful content. I love transforming ordinary footage into engaging visual experiences through creativity, precision, and attention to detail.
+              </p>
+              <p class="about-secondary">
+                Every cut, transition, keyframe, and sound cue is intentional. Whether shaping atmospheric slow-burn sequences, high-retention YouTube narratives, or bespoke After Effects motion systems, my goal is to make viewers <em>feel</em> the rhythm of the story.
+              </p>
+
+              <div class="about-cta-strip">
+                <a href="#portfolio" class="text-link">
+                  <span>View Selected Creations</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5 10H15M15 10L10.5 5.5M15 10L10.5 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+                <a href="https://www.youtube.com/@ANANT_ae" target="_blank" rel="noopener noreferrer" class="text-link">
+                  <span>Explore @ANANT_ae on YouTube</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M6 14L14 6M14 6H8M14 6V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="about-focus-panel reveal">
+              <div class="interests-block">
+                <span class="mono-label block-label">CREATIVE FOCUS AREAS</span>
+                <div class="interests-grid">
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Cinematic Editing</span>
+                  </div>
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Motion Graphics</span>
+                  </div>
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Visual Effects</span>
+                  </div>
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Color Grading</span>
+                  </div>
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Content Creation</span>
+                  </div>
+                  <div class="interest-chip">
+                    <span class="chip-dot"></span>
+                    <span>Creative Storytelling</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SERVICES SECTION -->
+      <section id="services" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index">02 // WHAT I DO</span>
+            <h2 class="section-title">SERVICES &amp; EXPERTISE</h2>
+            <p class="section-subtitle">
+              End-to-end post-production crafted for creators, brands, and visual storytellers.
+            </p>
+          </div>
+
+          <div id="services-grid" class="services-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. PORTFOLIO / SELECTED CREATIONS -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <div class="section-header portfolio-header reveal">
+            <div>
+              <span class="section-index">03 // PORTFOLIO</span>
+              <h2 class="section-title">SELECTED CREATIONS</h2>
+              <p class="section-subtitle">
+                Signature post-production disciplines across narrative edits, motion graphics, VFX, and color grading. Preview any style or request a tailored reel.
+              </p>
+            </div>
+            <div class="placeholder-notice">
+              <span class="notice-dot" aria-hidden="true"></span>
+              <span>4K Master Delivery • Custom Reels on Request</span>
+            </div>
+          </div>
+
+          <div class="portfolio-filters reveal" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-category="All Projects" role="tab" aria-selected="true">All Projects</button>
+            <button class="filter-btn" data-category="Cinematic Edits" role="tab" aria-selected="false">Cinematic Edits</button>
+            <button class="filter-btn" data-category="Motion Graphics" role="tab" aria-selected="false">Motion Graphics</button>
+            <button class="filter-btn" data-category="Visual Effects" role="tab" aria-selected="false">Visual Effects</button>
+            <button class="filter-btn" data-category="YouTube Edits" role="tab" aria-selected="false">YouTube Edits</button>
+            <button class="filter-btn" data-category="Shorts & Reels" role="tab" aria-selected="false">Shorts &amp; Reels</button>
+          </div>
+
+          <div id="portfolio-grid" class="portfolio-grid"></div>
+        </div>
+      </section>
+
+      <!-- 5. SOFTWARE & SKILLS -->
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index">04 // POST-PRODUCTION STACK</span>
+            <h2 class="section-title">TOOLS OF MY CRAFT</h2>
+            <p class="section-subtitle">
+              Focused exclusively on the industry-standard creative software powering every edit, composite, and color grade.
+            </p>
+          </div>
+
+          <div id="skills-grid" class="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- 6. YOUTUBE INTEGRATION -->
+      <section id="youtube" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index">05 // YOUTUBE CHANNEL</span>
+            <h2 class="section-title">MY CREATIVE WORLD ON YOUTUBE</h2>
+            <p class="section-subtitle">
+              Connect with my channel <strong>@ANANT_ae</strong> on YouTube or feature your chosen uploads directly below.
+            </p>
+          </div>
+
+          <!-- Channel Banner Card -->
+          <div class="yt-channel-card reveal">
+            <div class="yt-banner-wrap">
+              <img
+                src="./assets/images/youtube-banner-placeholder.svg"
+                alt="ANANT_ae YouTube channel banner"
+                class="yt-banner-img"
+                loading="lazy"
+              />
+              <div class="yt-banner-fade"></div>
+            </div>
+
+            <div class="yt-profile-bar">
+              <div class="yt-identity">
+                <div class="yt-brand-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="yt-channel-title-row">
+                    <h3 class="yt-channel-name">ANANT_ae</h3>
+                    <span class="yt-verified-pill">YOUTUBE CHANNEL</span>
+                  </div>
+                  <p class="yt-channel-handle">youtube.com/@ANANT_ae</p>
+                  <p class="yt-channel-desc">
+                    Video editing, motion graphics, and creative visual storytelling on YouTube.
+                  </p>
+                </div>
+              </div>
+
+              <div class="yt-channel-actions">
+                <a
+                  href="https://www.youtube.com/@ANANT_ae?sub_confirmation=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-youtube-sub"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                  </svg>
+                  <span>Subscribe</span>
+                </a>
+                <a
+                  href="https://www.youtube.com/@ANANT_ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary"
+                >
+                  <span>Visit Channel</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Latest Video Spotlight -->
+          <div class="yt-latest-grid reveal">
+            <div class="yt-embed-shell">
+              <div class="yt-embed-header">
+                <span class="mono-label">CHANNEL SPOTLIGHT // @ANANT_ae</span>
+                <span id="yt-sync-status" class="yt-sync-pill">Official Channel</span>
+              </div>
+              <div class="yt-player-frame" id="yt-featured-player">
+                <!-- Populated dynamically via js/main.js -->
+              </div>
+            </div>
+
+            <div class="yt-featured-details">
+              <span class="mono-label accent-text">CREATOR SHOWCASE // @ANANT_ae</span>
+              <h3 id="yt-featured-title" class="yt-featured-title">Edits &amp; Motion Design on YouTube</h3>
+              <p id="yt-featured-date" class="yt-featured-date"></p>
+              <p class="yt-featured-note">
+                Explore stylized cuts, rhythmic pacing, sound design, and After Effects motion work directly on the official <strong>@ANANT_ae</strong> channel.
+              </p>
+              <div class="yt-featured-cta">
+                <a
+                  id="yt-featured-link"
+                  href="https://www.youtube.com/@ANANT_ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  <span>Watch on YouTube</span>
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- YouTube Gallery -->
+          <div class="yt-gallery-header reveal">
+            <span class="mono-label">FEATURED FORMATS ON @ANANT_ae</span>
+          </div>
+          <div id="yt-gallery-grid" class="yt-gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- 7. CREATIVE PROCESS TIMELINE -->
+      <section id="process" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-index">06 // WORKFLOW</span>
+            <h2 class="section-title">CREATIVE PROCESS</h2>
+            <p class="section-subtitle">
+              A disciplined five-stage pipeline taking raw footage from initial concept to final master delivery.
+            </p>
+          </div>
+
+          <div class="process-timeline" id="process-timeline">
+            <div class="process-line-bg" aria-hidden="true">
+              <div class="process-line-fill" id="process-line-fill"></div>
+            </div>
+            <div id="process-steps" class="process-steps"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. CONTACT SECTION -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info reveal">
+              <span class="section-index">07 // COLLABORATE</span>
+              <h2 class="section-title">HAVE A PROJECT IN MIND?</h2>
+              <p class="contact-desc">
+                Let's turn your ideas into something visually unforgettable.
+              </p>
+              <p class="contact-sub">
+                Available for music-driven edits, cinematic storytelling, YouTube creator collaborations, motion graphics packages, and color grading.
+              </p>
+
+              <div class="social-cards">
+                <div class="social-card email-card">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=anantxae@gmail.com&su=Project%20Inquiry%20for%20ANANT_ae"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="email-card-link"
+                    title="Compose email to anantxae@gmail.com in browser (Gmail)"
+                  >
+                    <div class="social-icon email-color">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                        <path d="M3.5 6.5L12 13L20.5 6.5" />
+                      </svg>
+                    </div>
+                    <div class="social-meta">
+                      <span class="social-name">Business Email (Open in Gmail ↗)</span>
+                      <span class="social-handle">anantxae@gmail.com</span>
+                    </div>
+                  </a>
+                  <div class="email-card-actions">
+                    <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy business email address">
+                      Copy
+                    </button>
+                    <a href="mailto:anantxae@gmail.com" class="mailto-mini-btn" title="Open default desktop mail app">
+                      App
+                    </a>
+                  </div>
+                </div>
+
+                <a
+                  href="https://www.youtube.com/@ANANT_ae"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-card"
+                >
+                  <div class="social-icon yt-color">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                    </svg>
+                  </div>
+                  <div class="social-meta">
+                    <span class="social-name">YouTube</span>
+                    <span class="social-handle">@ANANT_ae</span>
+                  </div>
+                  <span class="social-arrow">↗</span>
+                </a>
+
+                <div class="social-card delivery-card">
+                  <div class="social-icon delivery-color">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" />
+                      <polyline points="12 7 12 12 15.5 14" />
+                    </svg>
+                  </div>
+                  <div class="social-meta">
+                    <span class="social-name">Direct Collaboration &amp; Delivery</span>
+                    <span class="social-handle">4K Masters • Frame-Accurate Revisions • Fast Turnaround</span>
+                  </div>
+                  <span class="availability-pill">OPEN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap reveal">
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-topbar">
+                  <span class="mono-label">PROJECT BRIEF // NEW SEQUENCE</span>
+                  <span class="mono-label accent-text">TO: anantxae@gmail.com</span>
+                </div>
+                <input type="text" name="_honey" id="contact-honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+                <div class="form-group">
+                  <label for="contact-name">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name or creator alias"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-type">Project Type</label>
+                  <select id="contact-type" name="projectType" required>
+                    <option value="" disabled selected>Select project category</option>
+                    <option value="Cinematic Edit">Cinematic Edit</option>
+                    <option value="Motion Graphics">Motion Graphics</option>
+                    <option value="Visual Effects">Visual Effects</option>
+                    <option value="Color Grading">Color Grading</option>
+                    <option value="YouTube Content Editing">YouTube Content Editing</option>
+                    <option value="Shorts & Reels">Shorts &amp; Reels</option>
+                    <option value="Full Post-Production">Full Post-Production</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-reference">Footage or Reference Link <span class="optional-label">(Optional)</span></label>
+                  <input
+                    id="contact-reference"
+                    name="referenceLink"
+                    type="url"
+                    placeholder="https://drive.google.com/... or YouTube style reference"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-message">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="4"
+                    placeholder="Tell me about your footage, style references, target timeline, and vision..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-actions form-actions-triple">
+                  <button type="submit" id="contact-submit" class="btn-primary btn-full">
+                    <span>Send Project Inquiry</span>
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path d="M3 10L17 3L10 17L8.5 11.5L3 10Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <button type="button" id="send-gmail-btn" class="btn-secondary btn-full">
+                    <span>Send via Gmail</span>
+                  </button>
+                  <button type="button" id="copy-brief-btn" class="btn-secondary btn-full">
+                    <span>Copy Brief</span>
+                  </button>
+                </div>
+
+                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-title">ANANT — VIDEO EDITOR &amp; VISUAL STORYTELLER</div>
+          <p class="footer-tagline">"Creating visuals that speak louder than words."</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#skills">Skills</a>
+          <a href="#youtube">YouTube</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="footer-bottom">
+          <p class="copyright">&copy; <span id="footer-year">2026</span> ANANT (<span class="accent-text">ANANT_ae</span>). All rights reserved.</p>
+          <div class="footer-right">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=anantxae@gmail.com&su=Project%20Inquiry%20for%20ANANT_ae"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-social-icon"
+              aria-label="Email ANANT at anantxae@gmail.com in Gmail"
+              title="Email anantxae@gmail.com in browser"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M3.5 6.5L12 13L20.5 6.5" />
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@ANANT_ae"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-social-icon"
+              aria-label="ANANT_ae on YouTube"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+              </svg>
+            </a>
+            <a href="#home" id="back-to-top" class="back-to-top" aria-label="Back to top">
+              <span>TOP</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M10 15V5M10 5L5.5 9.5M10 5L14.5 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Video Project Preview Modal -->
+    <div id="project-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <span id="modal-category" class="mono-label accent-text">CATEGORY</span>
+            <h3 id="modal-title" class="modal-title">Project Title</h3>
+          </div>
+          <button id="modal-close" class="modal-close" type="button" aria-label="Close video preview">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+        <div id="modal-player-area" class="modal-player-area"></div>
+        <div class="modal-body">
+          <p id="modal-description" class="modal-description"></p>
+          <div id="modal-meta" class="modal-meta"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/icons.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" fill="none">
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0914"/>
+      <stop offset="50%" stop-color="#111118"/>
+      <stop offset="100%" stop-color="#080C16"/>
+    </linearGradient>
+    <radialGradient id="bGlowL" cx="0.2" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bGlowR" cx="0.82" cy="0.6" r="0.5">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="360" fill="url(#bannerBg)"/>
+  <rect width="1280" height="360" fill="url(#bGlowL)"/>
+  <rect width="1280" height="360" fill="url(#bGlowR)"/>
+  <!-- Timeline grid lines -->
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="90" x2="1280" y2="90"/>
+    <line x1="0" y1="180" x2="1280" y2="180"/>
+    <line x1="0" y1="270" x2="1280" y2="270"/>
+    <line x1="256" y1="0" x2="256" y2="360"/>
+    <line x1="512" y1="0" x2="512" y2="360"/>
+    <line x1="768" y1="0" x2="768" y2="360"/>
+    <line x1="1024" y1="0" x2="1024" y2="360"/>
+  </g>
+  <!-- Timeline clip blocks -->
+  <rect x="140" y="216" width="220" height="24" rx="6" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <rect x="372" y="216" width="310" height="24" rx="6" fill="#3B82F6" fill-opacity="0.2" stroke="#3B82F6" stroke-opacity="0.45"/>
+  <rect x="694" y="216" width="180" height="24" rx="6" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-opacity="0.45"/>
+  <rect x="260" y="250" width="460" height="18" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <!-- Playhead -->
+  <line x1="584" y1="40" x2="584" y2="320" stroke="#8B5CF6" stroke-width="2" stroke-opacity="0.7"/>
+  <polygon points="576,40 592,40 584,54" fill="#8B5CF6"/>
+  <text x="640" y="138" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="10">ANANT_AE</text>
+  <text x="640" y="172" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="14" letter-spacing="4">CINEMATIC EDITS • MOTION GRAPHICS • VISUAL STORYTELLING</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="g6" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0F1C"/>
+      <stop offset="50%" stop-color="#0D0C14"/>
+      <stop offset="100%" stop-color="#1B112B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g6)"/>
+  <!-- Color wheels motif -->
+  <circle cx="430" cy="280" r="88" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="3"/>
+  <circle cx="640" cy="280" r="88" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="3"/>
+  <circle cx="850" cy="280" r="88" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="430" cy="280" r="6" fill="#8B5CF6"/>
+  <circle cx="640" cy="280" r="6" fill="#3B82F6"/>
+  <circle cx="850" cy="280" r="6" fill="#FFFFFF"/>
+  <text x="640" y="476" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="36" font-weight="800" letter-spacing="8">COLOR &amp; LOOK DEV</text>
+  <text x="640" y="516" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="16" letter-spacing="3">DAVINCI RESOLVE PIPELINE • VIDEO PREVIEW</text>
+</svg>
