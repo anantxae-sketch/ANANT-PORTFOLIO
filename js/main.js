@@ -641,13 +641,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Contact Form Handler (FormSubmit AJAX + Browser Gmail Compose + Mailto)
+     7. Contact Form Handler (Cross-Browser: Chrome, Edge, Brave, Firefox)
      ------------------------------------------------------------------------ */
   function initContactForm() {
     const form = document.getElementById("contact-form");
     const feedback = document.getElementById("form-feedback");
     const copyBtn = document.getElementById("copy-brief-btn");
     const sendGmailBtn = document.getElementById("send-gmail-btn");
+    const sendOutlookBtn = document.getElementById("send-outlook-btn");
     const copyEmailBtn = document.getElementById("copy-email-btn");
     const submitBtn = document.getElementById("contact-submit");
     if (!form || !feedback) return;
@@ -655,19 +656,55 @@
     const cfg = DATA.contactConfig;
     const businessEmail = (cfg.businessEmail || cfg.fallbackEmail || "anantxae@gmail.com").trim();
 
+    async function copyTextSafely(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {
+          // Fall through to execCommand fallback
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function openBrowserTab(url) {
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }
+
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(businessEmail);
+        const copied = await copyTextSafely(businessEmail);
+        if (copied) {
           copyEmailBtn.textContent = "Copied!";
           setTimeout(() => {
             copyEmailBtn.textContent = "Copy";
           }, 2000);
-        } catch (_) {
-          window.open(
-            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(businessEmail)}`,
-            "_blank",
-            "noopener,noreferrer"
+        } else {
+          openBrowserTab(
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(businessEmail)}`
           );
         }
       });
@@ -703,32 +740,59 @@
       )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
+    function buildOutlookUrl(vals) {
+      const { subject, body } = buildEmailParts(vals);
+      return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(
+        businessEmail
+      )}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function buildYahooUrl(vals) {
+      const { subject, body } = buildEmailParts(vals);
+      return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(
+        businessEmail
+      )}&subj=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function buildAllComposeLinks(vals) {
+      return {
+        gmailHref: buildGmailUrl(vals),
+        outlookHref: buildOutlookUrl(vals),
+        yahooHref: buildYahooUrl(vals),
+        mailtoHref: buildMailtoUrl(vals)
+      };
+    }
+
     function showFeedback(text, kind, links = null) {
       feedback.innerHTML = "";
       const msgSpan = document.createElement("span");
       msgSpan.textContent = text;
       feedback.appendChild(msgSpan);
 
-      if (links && (links.gmailHref || links.mailtoHref)) {
-        const actions = document.createElement("div");
-        actions.className = "feedback-actions";
-        if (links.gmailHref) {
-          const gLink = document.createElement("a");
-          gLink.href = links.gmailHref;
-          gLink.target = "_blank";
-          gLink.rel = "noopener noreferrer";
-          gLink.className = "feedback-mailto-link";
-          gLink.textContent = "Open in Gmail (Browser) ↗";
-          actions.appendChild(gLink);
+      if (links) {
+        const entries = [
+          ["Gmail ↗", links.gmailHref, true],
+          ["Outlook ↗", links.outlookHref, true],
+          ["Yahoo ↗", links.yahooHref, true],
+          ["Mail App ↗", links.mailtoHref, false]
+        ].filter(([, href]) => Boolean(href));
+
+        if (entries.length > 0) {
+          const actions = document.createElement("div");
+          actions.className = "feedback-actions";
+          entries.forEach(([label, href, isExternal]) => {
+            const link = document.createElement("a");
+            link.href = href;
+            if (isExternal) {
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+            }
+            link.className = "feedback-mailto-link";
+            link.textContent = label;
+            actions.appendChild(link);
+          });
+          feedback.appendChild(actions);
         }
-        if (links.mailtoHref) {
-          const mLink = document.createElement("a");
-          mLink.href = links.mailtoHref;
-          mLink.className = "feedback-mailto-link";
-          mLink.textContent = "Open Mail App ↗";
-          actions.appendChild(mLink);
-        }
-        feedback.appendChild(actions);
       }
       feedback.className = `form-feedback is-${kind}`;
     }
@@ -750,11 +814,25 @@
         const vals = getFormValues();
         if (!validate(vals)) return;
         const gmailHref = buildGmailUrl(vals);
-        window.open(gmailHref, "_blank", "noopener,noreferrer");
+        openBrowserTab(gmailHref);
         showFeedback(
           `Gmail compose opened in a new browser tab for ${businessEmail}.`,
           "success",
           { gmailHref }
+        );
+      });
+    }
+
+    if (sendOutlookBtn) {
+      sendOutlookBtn.addEventListener("click", () => {
+        const vals = getFormValues();
+        if (!validate(vals)) return;
+        const outlookHref = buildOutlookUrl(vals);
+        openBrowserTab(outlookHref);
+        showFeedback(
+          `Outlook Web compose opened in a new browser tab for ${businessEmail}.`,
+          "success",
+          { outlookHref }
         );
       });
     }
@@ -766,14 +844,15 @@
         const formatted = `Project Inquiry for ANANT (ANANT_ae)\nTo: ${businessEmail}\nName: ${vals.name}\nEmail: ${vals.email}\nProject Type: ${vals.projectType}${
           vals.referenceLink ? `\nReference / Footage: ${vals.referenceLink}` : ""
         }\nMessage:\n${vals.message}`;
-        try {
-          await navigator.clipboard.writeText(formatted);
-          showFeedback("Project brief copied to clipboard. Ready to paste into Gmail or DM!", "success");
-        } catch (_) {
-          showFeedback("Clipboard access was blocked. Open directly in your browser:", "info", {
-            gmailHref: buildGmailUrl(vals),
-            mailtoHref: buildMailtoUrl(vals)
-          });
+        const copied = await copyTextSafely(formatted);
+        if (copied) {
+          showFeedback("Project brief copied to clipboard. Ready to paste into any browser email or DM!", "success");
+        } else {
+          showFeedback(
+            "Clipboard access was restricted. Choose your browser email below:",
+            "info",
+            buildAllComposeLinks(vals)
+          );
         }
       });
     }
@@ -786,16 +865,15 @@
 
       const hasEndpoint = Boolean(cfg.formEndpoint && cfg.formEndpoint.trim());
       const hasWeb3Key = Boolean(cfg.web3FormsAccessKey && cfg.web3FormsAccessKey.trim());
-      const gmailHref = buildGmailUrl(vals);
-      const mailtoHref = buildMailtoUrl(vals);
+      const allLinks = buildAllComposeLinks(vals);
 
       // FormSubmit/Web3Forms require HTTP/HTTPS origin; on local file:// open Gmail in browser directly
       if (window.location.protocol === "file:" || (!hasEndpoint && !hasWeb3Key)) {
-        window.open(gmailHref, "_blank", "noopener,noreferrer");
+        openBrowserTab(allLinks.gmailHref);
         showFeedback(
-          `Opened Gmail compose in your browser to send directly to ${businessEmail}.`,
+          `Opened webmail compose in your browser to send to ${businessEmail}. Or pick another client:`,
           "info",
-          { gmailHref, mailtoHref }
+          allLinks
         );
         return;
       }
@@ -805,8 +883,13 @@
 
       try {
         const endpoint = hasWeb3Key ? "https://api.web3forms.com/submit" : cfg.formEndpoint.trim();
-        const payload = hasWeb3Key
-          ? {
+        let res;
+
+        if (hasWeb3Key) {
+          res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
               access_key: cfg.web3FormsAccessKey.trim(),
               subject: `[ANANT_ae Portfolio] ${vals.projectType} — ${vals.name}`,
               name: vals.name,
@@ -814,23 +897,26 @@
               projectType: vals.projectType,
               referenceLink: vals.referenceLink || "Not provided",
               message: vals.message
-            }
-          : {
-              name: vals.name,
-              email: vals.email,
-              projectType: vals.projectType,
-              referenceLink: vals.referenceLink || "Not provided",
-              message: vals.message,
-              _subject: `[ANANT_ae Portfolio] ${vals.projectType} — ${vals.name}`,
-              _replyto: vals.email,
-              _template: "table"
-            };
+            })
+          });
+        } else {
+          // Use FormData (no CORS OPTIONS preflight) for maximum compatibility with Chrome, Edge, Brave & Firefox
+          const formData = new FormData();
+          formData.append("name", vals.name);
+          formData.append("email", vals.email);
+          formData.append("projectType", vals.projectType);
+          formData.append("referenceLink", vals.referenceLink || "Not provided");
+          formData.append("message", vals.message);
+          formData.append("_subject", `[ANANT_ae Portfolio] ${vals.projectType} — ${vals.name}`);
+          formData.append("_replyto", vals.email);
+          formData.append("_template", "table");
 
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload)
-        });
+          res = await fetch(endpoint, {
+            method: "POST",
+            headers: { Accept: "application/json" },
+            body: formData
+          });
+        }
 
         let data = {};
         try {
@@ -846,16 +932,16 @@
         } else {
           const detail = data.message ? `${data.message} ` : "";
           showFeedback(
-            `${detail}Send immediately in your browser via Gmail:`,
+            `${detail}Send immediately in your browser:`,
             "info",
-            { gmailHref, mailtoHref }
+            allLinks
           );
         }
       } catch (_) {
         showFeedback(
-          `Could not reach the mail relay right now. Send directly in your browser:`,
+          `Direct relay blocked by browser privacy shields or offline mode. Send via your browser:`,
           "info",
-          { gmailHref, mailtoHref }
+          allLinks
         );
       } finally {
         if (submitBtn) submitBtn.disabled = false;
@@ -864,8 +950,31 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Scroll Reveal Observer & Subtle Custom Cursor
+     8. Scroll Progress, Reveals, Interactive Mouse Aura, Tilt & Cursor
      ------------------------------------------------------------------------ */
+  function initScrollProgress() {
+    const bar = document.getElementById("scroll-progress");
+    if (!bar) return;
+    let ticking = false;
+    const update = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(2)}%`;
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
   function initScrollReveals() {
     const items = document.querySelectorAll(".reveal");
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -888,10 +997,136 @@
     items.forEach((el) => observer.observe(el));
   }
 
+  function initMouseInteractions() {
+    if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
+
+    // 1. Ambient Mouse Aura
+    const aura = document.getElementById("mouse-aura");
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.35;
+    let auraX = targetX;
+    let auraY = targetY;
+    let auraVisible = false;
+
+    if (aura) {
+      document.addEventListener(
+        "mousemove",
+        (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (!auraVisible) {
+            auraVisible = true;
+            aura.style.opacity = "1";
+          }
+        },
+        { passive: true }
+      );
+      document.addEventListener("mouseleave", () => {
+        auraVisible = false;
+        aura.style.opacity = "0";
+      });
+
+      const tickAura = () => {
+        auraX += (targetX - auraX) * 0.1;
+        auraY += (targetY - auraY) * 0.1;
+        aura.style.transform = `translate3d(${auraX}px, ${auraY}px, 0)`;
+        requestAnimationFrame(tickAura);
+      };
+      requestAnimationFrame(tickAura);
+    }
+
+    // 2. Per-card dynamic radial spotlight (--mx, --my) + 3D perspective tilt
+    const SPOTLIGHT_SELECTOR =
+      ".service-card, .project-card, .skill-card, .process-step, .hero-studio-card, .yt-channel-card, .about-focus-panel, .contact-form, .social-card";
+    const TILT_SELECTOR = ".hero-studio-card, .project-card";
+
+    let activeTiltEl = null;
+
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target.closest(SPOTLIGHT_SELECTOR);
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mx", `${x.toFixed(1)}px`);
+          card.style.setProperty("--my", `${y.toFixed(1)}px`);
+
+          if (card.matches(TILT_SELECTOR)) {
+            if (activeTiltEl && activeTiltEl !== card) {
+              activeTiltEl.style.transform = "";
+            }
+            activeTiltEl = card;
+            const nx = x / rect.width - 0.5;
+            const ny = y / rect.height - 0.5;
+            const maxDeg = card.classList.contains("hero-studio-card") ? 5 : 4;
+            const rotY = (nx * maxDeg * 2).toFixed(2);
+            const rotX = (-ny * maxDeg * 2).toFixed(2);
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+
+            if (card.classList.contains("hero-studio-card")) {
+              const monitorCenter = card.querySelector(".monitor-center");
+              if (monitorCenter) {
+                monitorCenter.style.transform = `translate3d(${(nx * 14).toFixed(1)}px, ${(ny * 10).toFixed(1)}px, 0)`;
+              }
+            }
+          } else if (activeTiltEl) {
+            activeTiltEl.style.transform = "";
+            const mc = activeTiltEl.querySelector(".monitor-center");
+            if (mc) mc.style.transform = "";
+            activeTiltEl = null;
+          }
+        } else if (activeTiltEl) {
+          activeTiltEl.style.transform = "";
+          const mc = activeTiltEl.querySelector(".monitor-center");
+          if (mc) mc.style.transform = "";
+          activeTiltEl = null;
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("pointerleave", () => {
+      if (activeTiltEl) {
+        activeTiltEl.style.transform = "";
+        const mc = activeTiltEl.querySelector(".monitor-center");
+        if (mc) mc.style.transform = "";
+        activeTiltEl = null;
+      }
+    });
+
+    // 3. Magnetic pull on primary CTA buttons
+    const MAGNETIC_SELECTOR = ".btn-primary, .btn-collab, .btn-youtube-sub";
+    let activeMagnet = null;
+
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        const btn = e.target.closest(MAGNETIC_SELECTOR);
+        if (btn) {
+          if (activeMagnet && activeMagnet !== btn) {
+            activeMagnet.style.transform = "";
+          }
+          activeMagnet = btn;
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        } else if (activeMagnet) {
+          activeMagnet.style.transform = "";
+          activeMagnet = null;
+        }
+      },
+      { passive: true }
+    );
+  }
+
   function initCursor() {
     if (prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches) return;
     const ring = document.getElementById("cursor-ring");
     const dot = document.getElementById("cursor-dot");
+    const label = document.getElementById("cursor-label");
     if (!ring || !dot) return;
 
     let mx = -100;
@@ -900,16 +1135,20 @@
     let ry = -100;
     let visible = false;
 
-    document.addEventListener("mousemove", (e) => {
-      mx = e.clientX;
-      my = e.clientY;
-      if (!visible) {
-        visible = true;
-        ring.style.opacity = "1";
-        dot.style.opacity = "1";
-      }
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-    });
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        if (!visible) {
+          visible = true;
+          ring.style.opacity = "1";
+          dot.style.opacity = "1";
+        }
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      },
+      { passive: true }
+    );
 
     document.addEventListener("mouseleave", () => {
       visible = false;
@@ -917,14 +1156,31 @@
       dot.style.opacity = "0";
     });
 
+    document.addEventListener("mousedown", () => ring.classList.add("is-pressed"));
+    document.addEventListener("mouseup", () => ring.classList.remove("is-pressed"));
+
     document.addEventListener("mouseover", (e) => {
-      const interactive = e.target.closest("a, button, input, select, textarea, .project-card, .service-card");
+      const mediaTarget = e.target.closest(".project-thumb-wrap, .yt-thumb-btn, .studio-monitor-screen");
+      if (mediaTarget) {
+        ring.classList.remove("is-hovering");
+        ring.classList.add("is-media");
+        if (label) {
+          label.textContent = mediaTarget.classList.contains("studio-monitor-screen") ? "4K" : "PLAY";
+        }
+        return;
+      }
+
+      ring.classList.remove("is-media");
+      if (label) label.textContent = "";
+      const interactive = e.target.closest("a, button, input, select, textarea, .service-card, .skill-card");
       ring.classList.toggle("is-hovering", Boolean(interactive));
     });
 
     function animate() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
+      rx += (mx - rx) * 0.2;
+      ry += (my - ry) * 0.2;
+      ring.style.setProperty("--cx", `${rx}px`);
+      ring.style.setProperty("--cy", `${ry}px`);
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       requestAnimationFrame(animate);
     }
@@ -946,7 +1202,9 @@
     initContactForm();
     initNavigation();
     initHeroEffects();
+    initScrollProgress();
     initScrollReveals();
+    initMouseInteractions();
     initCursor();
     initPreloader();
   });

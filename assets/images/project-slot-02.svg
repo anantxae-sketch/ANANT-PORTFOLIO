@@ -1,17 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
   <defs>
     <linearGradient id="g2" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1326"/>
-      <stop offset="50%" stop-color="#0D0D14"/>
-      <stop offset="100%" stop-color="#19102B"/>
+      <stop offset="0%" stop-color="#202025"/>
+      <stop offset="44%" stop-color="#0D1126"/>
+      <stop offset="76%" stop-color="#0C23A6"/>
+      <stop offset="100%" stop-color="#4A85FF"/>
     </linearGradient>
-    <radialGradient id="r2" cx="0.35" cy="0.45" r="0.55">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+    <radialGradient id="r2" cx="0.88" cy="0.85" r="0.6">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0B1966" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="dots2" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="0.95" fill="#DBEAFE" fill-opacity="0.22"/>
+    </pattern>
   </defs>
   <rect width="1280" height="720" fill="url(#g2)"/>
   <rect width="1280" height="720" fill="url(#r2)"/>
+  <rect width="1280" height="720" fill="url(#dots2)"/>
   <!-- Keyframe bezier curves -->
   <path d="M120 520 C340 520, 420 190, 640 190 C860 190, 940 520, 1160 520" stroke="#8B5CF6" stroke-width="3" stroke-opacity="0.7"/>
   <path d="M120 470 C380 470, 480 260, 640 260 C800 260, 900 470, 1160 470" stroke="#3B82F6" stroke-width="2" stroke-opacity="0.5"/>

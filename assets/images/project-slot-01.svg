@@ -1,17 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#140E24"/>
-      <stop offset="55%" stop-color="#0C0C12"/>
-      <stop offset="100%" stop-color="#080D18"/>
+      <stop offset="0%" stop-color="#212126"/>
+      <stop offset="44%" stop-color="#0D1124"/>
+      <stop offset="78%" stop-color="#0B229C"/>
+      <stop offset="100%" stop-color="#4A85FF"/>
     </linearGradient>
-    <radialGradient id="r1" cx="0.65" cy="0.4" r="0.55">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    <radialGradient id="r1" cx="0.9" cy="0.88" r="0.6">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#09134D" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="dots1" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="0.95" fill="#DBEAFE" fill-opacity="0.22"/>
+    </pattern>
   </defs>
   <rect width="1280" height="720" fill="url(#g1)"/>
   <rect width="1280" height="720" fill="url(#r1)"/>
+  <rect width="1280" height="720" fill="url(#dots1)"/>
   <!-- Anamorphic cinema bars -->
   <rect width="1280" height="72" fill="#050507" fill-opacity="0.85"/>
   <rect y="648" width="1280" height="72" fill="#050507" fill-opacity="0.85"/>

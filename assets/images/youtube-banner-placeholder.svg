@@ -1,22 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" fill="none">
   <defs>
     <linearGradient id="bannerBg" x1="0" y1="0" x2="1280" y2="360" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B0914"/>
-      <stop offset="50%" stop-color="#111118"/>
-      <stop offset="100%" stop-color="#080C16"/>
+      <stop offset="0%" stop-color="#1E1E22"/>
+      <stop offset="42%" stop-color="#0D1126"/>
+      <stop offset="76%" stop-color="#0B229C"/>
+      <stop offset="100%" stop-color="#4A85FF"/>
     </linearGradient>
-    <radialGradient id="bGlowL" cx="0.2" cy="0.4" r="0.5">
-      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    <radialGradient id="bGlowR" cx="0.92" cy="0.88" r="0.6">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#1D4ED8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#09090D" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="bGlowR" cx="0.82" cy="0.6" r="0.5">
-      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
-    </radialGradient>
+    <pattern id="dotGridBanner" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.9" fill="#DBEAFE" fill-opacity="0.24"/>
+    </pattern>
   </defs>
   <rect width="1280" height="360" fill="url(#bannerBg)"/>
-  <rect width="1280" height="360" fill="url(#bGlowL)"/>
   <rect width="1280" height="360" fill="url(#bGlowR)"/>
+  <rect width="1280" height="360" fill="url(#dotGridBanner)"/>
   <!-- Timeline grid lines -->
   <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
     <line x1="0" y1="90" x2="1280" y2="90"/>

@@ -52,8 +52,13 @@
     </script>
   </head>
   <body>
-    <!-- Subtle Desktop Cursor Follower -->
-    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+    <!-- Top Scroll Progress Gradient Line -->
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Contextual Desktop Cursor Follower -->
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+      <span id="cursor-label" class="cursor-label"></span>
+    </div>
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
 
     <!-- Cinematic Loading Curtain -->
@@ -75,9 +80,12 @@
 
     <!-- Ambient Cinematic Backdrop -->
     <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-diagonal-wave"></div>
       <div class="ambient-grid"></div>
       <div class="ambient-glow ambient-glow-purple"></div>
       <div class="ambient-glow ambient-glow-blue"></div>
+      <div class="ambient-glow ambient-glow-orchid"></div>
+      <div id="mouse-aura" class="mouse-aura"></div>
       <div class="film-grain"></div>
     </div>
 
@@ -540,31 +548,61 @@
 
               <div class="social-cards">
                 <div class="social-card email-card">
-                  <a
-                    href="https://mail.google.com/mail/?view=cm&fs=1&to=anantxae@gmail.com&su=Project%20Inquiry%20for%20ANANT_ae"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="email-card-link"
-                    title="Compose email to anantxae@gmail.com in browser (Gmail)"
-                  >
-                    <div class="social-icon email-color">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                        <path d="M3.5 6.5L12 13L20.5 6.5" />
-                      </svg>
-                    </div>
-                    <div class="social-meta">
-                      <span class="social-name">Business Email (Open in Gmail ↗)</span>
-                      <span class="social-handle">anantxae@gmail.com</span>
-                    </div>
-                  </a>
-                  <div class="email-card-actions">
+                  <div class="email-card-top">
+                    <a
+                      href="mailto:anantxae@gmail.com"
+                      class="email-card-link"
+                      title="Email anantxae@gmail.com"
+                    >
+                      <div class="social-icon email-color">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                          <path d="M3.5 6.5L12 13L20.5 6.5" />
+                        </svg>
+                      </div>
+                      <div class="social-meta">
+                        <span class="social-name">Business Email</span>
+                        <span class="social-handle">anantxae@gmail.com</span>
+                      </div>
+                    </a>
                     <button type="button" id="copy-email-btn" class="copy-email-btn" aria-label="Copy business email address">
                       Copy
                     </button>
-                    <a href="mailto:anantxae@gmail.com" class="mailto-mini-btn" title="Open default desktop mail app">
-                      App
-                    </a>
+                  </div>
+                  <div class="email-browser-row" aria-label="Open email in browser">
+                    <span class="email-browser-label">Compose in browser:</span>
+                    <div class="email-card-actions">
+                      <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=anantxae@gmail.com&su=Project%20Inquiry%20for%20ANANT_ae"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mailto-mini-btn"
+                        title="Open Gmail in Chrome, Edge, Brave, or Firefox"
+                      >
+                        Gmail ↗
+                      </a>
+                      <a
+                        href="https://outlook.live.com/mail/0/deeplink/compose?to=anantxae@gmail.com&subject=Project%20Inquiry%20for%20ANANT_ae"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mailto-mini-btn"
+                        title="Open Outlook Web in Edge, Chrome, Brave, or Firefox"
+                      >
+                        Outlook ↗
+                      </a>
+                      <a
+                        href="https://compose.mail.yahoo.com/?to=anantxae@gmail.com&subj=Project%20Inquiry%20for%20ANANT_ae"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mailto-mini-btn"
+                        title="Open Yahoo Mail in browser"
+                      >
+                        Yahoo ↗
+                      </a>
+                      <a href="mailto:anantxae@gmail.com?subject=Project%20Inquiry%20for%20ANANT_ae" class="mailto-mini-btn" title="Open default mail app">
+                        App
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -669,7 +707,7 @@
                   ></textarea>
                 </div>
 
-                <div class="form-actions form-actions-triple">
+                <div class="form-actions form-actions-browser">
                   <button type="submit" id="contact-submit" class="btn-primary btn-full">
                     <span>Send Project Inquiry</span>
                     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -677,7 +715,10 @@
                     </svg>
                   </button>
                   <button type="button" id="send-gmail-btn" class="btn-secondary btn-full">
-                    <span>Send via Gmail</span>
+                    <span>Gmail ↗</span>
+                  </button>
+                  <button type="button" id="send-outlook-btn" class="btn-secondary btn-full">
+                    <span>Outlook ↗</span>
                   </button>
                   <button type="button" id="copy-brief-btn" class="btn-secondary btn-full">
                     <span>Copy Brief</span>

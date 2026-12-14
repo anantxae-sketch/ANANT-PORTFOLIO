@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
   <defs>
     <linearGradient id="g6" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B0F1C"/>
-      <stop offset="50%" stop-color="#0D0C14"/>
-      <stop offset="100%" stop-color="#1B112B"/>
+      <stop offset="0%" stop-color="#202025"/>
+      <stop offset="46%" stop-color="#0C1124"/>
+      <stop offset="78%" stop-color="#0C23A6"/>
+      <stop offset="100%" stop-color="#4A85FF"/>
     </linearGradient>
+    <pattern id="dots6" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.6" cy="1.6" r="0.95" fill="#DBEAFE" fill-opacity="0.22"/>
+    </pattern>
   </defs>
   <rect width="1280" height="720" fill="url(#g6)"/>
+  <rect width="1280" height="720" fill="url(#dots6)"/>
   <!-- Color wheels motif -->
   <circle cx="430" cy="280" r="88" stroke="#8B5CF6" stroke-opacity="0.65" stroke-width="3"/>
   <circle cx="640" cy="280" r="88" stroke="#3B82F6" stroke-opacity="0.65" stroke-width="3"/>
